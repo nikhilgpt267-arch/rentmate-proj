@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard | RentMate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="dashboard-navbar">
+    <div class="logo">RentMate<span>.</span></div>
+    <div>
+        <span id="ownerName">Owner</span>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+    </div>
+</header>
+
+<main class="owner-container">
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome-section">
+        <h1>Welcome, <span id="welcomeOwner">Owner</span> 👋</h1>
+        <p>Manage your rental properties.</p>
+
+        <!-- MY PROFILE BUTTON -->
+        <button type="button" id="openProfileBtn">
+            👤 My Profile
+        </button>
+    </section>
+
+    <!-- OWNER STATISTICS -->
+    <section class="owner-stats">
+        <div class="stat-card">
+            <h3>Total Properties</h3>
+            <p id="totalProperties">0</p>
+        </div>
+    </section>
+
+    <!-- ADD / EDIT PROPERTY SECTION -->
+    <section class="add-property-section">
+
+        <h2 id="propertyFormHeading">Add a Property</h2>
+
+        <form id="propertyForm">
+
+            <label for="propertyTitle">Property Title</label>
+            <input type="text" id="propertyTitle" placeholder="Property name" required>
+
+            <label for="propertyType">Property Type</label>
+            <select id="propertyType" required>
+                <option value="">Select type</option>
+                <option value="PG">PG</option>
+                <option value="Hostel">Hostel</option>
+                <option value="Flat">Flat</option>
+            </select>
+
+            <label for="propertyCity">City</label>
+            <input type="text" id="propertyCity" placeholder="City" required>
+
+            <label for="propertyAddress">Address</label>
+            <input type="text" id="propertyAddress" placeholder="Full address" required>
+
+            <label for="propertyRent">Monthly Rent (₹)</label>
+            <input type="number" id="propertyRent" placeholder="Monthly rent" min="1" required>
+
+            <label for="availableRooms">Available Rooms</label>
+            <input type="number" id="availableRooms" placeholder="Number of rooms" min="1" required>
+
+            <label for="genderPreference">Gender Preference</label>
+            <select id="genderPreference" required>
+                <option value="">Select preference</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Any">Any</option>
+            </select>
+
+            <label for="furnishing">Furnishing</label>
+            <select id="furnishing" required>
+                <option value="">Select furnishing</option>
+                <option value="Fully Furnished">Fully Furnished</option>
+                <option value="Semi Furnished">Semi Furnished</option>
+                <option value="Unfurnished">Unfurnished</option>
+            </select>
+
+            <label for="propertyDescription">Description</label>
+            <textarea id="propertyDescription" placeholder="Describe your property" required></textarea>
+
+            <!-- PROPERTY IMAGE MANAGEMENT -->
+            <label for="propertyImage">Property Images</label>
+
+            <input type="file" id="propertyImage" accept="image/*" multiple>
+
+            <!-- EXISTING AND NEW IMAGE PREVIEWS -->
+            <div id="existingImagesContainer" class="existing-images-container">
+            </div>
+
+            <!-- ADD / UPDATE BUTTON -->
+            <button type="submit" class="auth-submit" id="propertySubmitBtn">
+                Add Property
+            </button>
+
+            <!-- CANCEL EDIT BUTTON -->
+            <button type="button" id="cancelEditBtn" style="display: none;">
+                Cancel Edit
+            </button>
+
+        </form>
+
+        <p id="propertyMessage"></p>
+
+    </section>
+
+    <!-- OWNER PROPERTIES -->
+    <section class="manage-properties">
+        <h2>My Properties</h2>
+        <div id="ownerPropertyList" class="property-grid"></div>
+    </section>
+
+    <!-- STUDENT ENQUIRIES -->
+    <section class="owner-enquiries-section">
+        <h2>📩 Student Enquiries</h2>
+
+        <div id="ownerEnquiryList">
+            <p>Loading enquiries...</p>
+        </div>
+    </section>
+
+</main>
+
+
+<!-- ===============================
+     OWNER PROFILE MODAL
+================================ -->
+
+<div id="profileModal" class="property-modal">
+
+    <div class="profile-modal-content">
+
+        <button type="button" id="closeProfileBtn" class="close-modal">
+            &times;
+        </button>
+
+        <h2>👤 My Profile</h2>
+
+        <form id="profileForm">
+
+            <label for="profileFullName">Full Name</label>
+
+            <input
+                type="text"
+                id="profileFullName"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label for="profilePhone">Phone Number</label>
+
+            <input
+                type="tel"
+                id="profilePhone"
+                placeholder="Enter phone number"
+            >
+
+            <button type="submit" id="saveProfileBtn" class="auth-submit">
+                Save Changes
+            </button>
+
+        </form>
+
+        <p id="profileMessage"></p>
+
+    </div>
+
+</div>
+
+
+<script type="module" src="js/owner-dashboard.js"></script>
+
+</body>
+</html>

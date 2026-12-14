@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | RentMate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="dashboard-navbar">
+    <div class="logo">RentMate<span>.</span></div>
+    <div>
+        <span id="studentName">Student</span>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+    </div>
+</header>
+
+<main class="student-container">
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome-section">
+
+        <h1>Welcome, <span id="welcomeName">Student</span> 👋</h1>
+
+        <p>Find your perfect accommodation.</p>
+
+        <button type="button" id="openProfileBtn" class="profile-btn">
+            👤 My Profile
+        </button>
+
+    </section>
+
+    <!-- SEARCH SECTION -->
+    <section class="search-section">
+
+        <input type="text" id="searchCity" placeholder="Search city">
+
+        <select id="searchType">
+            <option value="">All Property Types</option>
+            <option value="PG">PG</option>
+            <option value="Hostel">Hostel</option>
+            <option value="Flat">Flat</option>
+        </select>
+
+        <button id="searchBtn">Search</button>
+
+    </section>
+
+    <!-- AVAILABLE PROPERTIES -->
+    <section class="dashboard-properties">
+
+        <h2>Available Properties</h2>
+
+        <div id="studentPropertyList" class="property-grid">
+            <p>Loading properties...</p>
+        </div>
+
+    </section>
+
+    <!-- MY ENQUIRIES -->
+    <section class="student-enquiries-section">
+
+        <h2>📩 My Enquiries</h2>
+
+        <div id="studentEnquiryList">
+            <p>Loading enquiries...</p>
+        </div>
+
+    </section>
+
+    <!-- PROPERTY DETAILS MODAL -->
+    <div id="propertyModal" class="property-modal">
+
+        <div class="property-modal-content">
+
+            <button type="button" id="closeModal" class="close-modal">
+                &times;
+            </button>
+
+            <img id="modalPropertyImage" src="" alt="Property image">
+
+            <div class="modal-details">
+
+                <h2 id="modalPropertyTitle"></h2>
+
+                <p><strong>📍 City:</strong> <span id="modalCity"></span></p>
+
+                <p><strong>📌 Address:</strong> <span id="modalAddress"></span></p>
+
+                <p><strong>💰 Rent:</strong> <span id="modalRent"></span></p>
+
+                <p><strong>🏠 Type:</strong> <span id="modalType"></span></p>
+
+                <p><strong>🛏️ Rooms:</strong> <span id="modalRooms"></span></p>
+
+                <p><strong>👥 Gender Preference:</strong> <span id="modalGender"></span></p>
+
+                <p><strong>🪑 Furnishing:</strong> <span id="modalFurnishing"></span></p>
+
+                <h3>Description</h3>
+
+                <p id="modalDescription"></p>
+
+                <button id="modalEnquiryBtn" class="enquiry-btn">
+                    📩 Send Enquiry
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SEND ENQUIRY MODAL -->
+    <div id="enquiryModal" class="property-modal">
+
+        <div class="enquiry-modal-content">
+
+            <button type="button" id="closeEnquiryModal" class="close-modal">
+                &times;
+            </button>
+
+            <div class="modal-details">
+
+                <h2>📩 Send Enquiry</h2>
+
+                <h3 id="enquiryPropertyTitle"></h3>
+
+                <p>Send a message to the property owner.</p>
+
+                <textarea
+                    id="enquiryMessage"
+                    placeholder="Hello, I am interested in this property. Is it available?"
+                    rows="5"
+                ></textarea>
+
+                <!-- SUCCESS MESSAGE -->
+                <p id="enquirySuccessMessage" class="enquiry-success-message"></p>
+
+                <button id="submitEnquiryBtn" class="enquiry-btn">
+                    Send Message
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===============================
+         PROFILE MODAL
+    ================================ -->
+
+    <div id="profileModal" class="property-modal">
+
+        <div class="profile-modal-content">
+
+            <button type="button" id="closeProfileBtn" class="close-modal">
+                &times;
+            </button>
+
+            <h2>👤 My Profile</h2>
+
+            <form id="profileForm">
+
+                <label for="profileFullName">Full Name</label>
+
+                <input
+                    type="text"
+                    id="profileFullName"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label for="profilePhone">Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="profilePhone"
+                    placeholder="Enter phone number"
+                >
+
+                <button type="submit" id="saveProfileBtn" class="auth-submit">
+                    Save Changes
+                </button>
+
+            </form>
+
+            <p id="profileMessage"></p>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script type="module" src="js/student-dashboard.js"></script>
+
+</body>
+</html>
